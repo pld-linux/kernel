@@ -51,7 +51,7 @@
 %define		have_drm	0
 %endif
 
-%define		rel		2
+%define		rel		3
 %define		basever		7.3
 %define		postver		.6
 
