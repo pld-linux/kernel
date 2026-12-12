@@ -61,7 +61,7 @@
 
 %define		rel		1
 %define		basever		6.6
-%define		postver		.163
+%define		postver		.164
 
 # define this to '-%{basever}' for longterm branch
 %define		versuffix	-%{basever}
@@ -115,7 +115,7 @@ Source0:	https://www.kernel.org/pub/linux/kernel/v6.x/linux-%{basever}.tar.xz
 # Source0-md5:	452098d80ba925af3a4ab35998f3aef5
 %if "%{postver}" != ".0"
 Patch0:		https://www.kernel.org/pub/linux/kernel/v6.x/patch-%{version}.xz
-# Patch0-md5:	3fa5336a4ec68d26d0c14f10cd49b61c
+# Patch0-md5:	807442e2b2b123a159cee26509376d90
 %endif
 Source1:	kernel.sysconfig
 
@@ -180,6 +180,7 @@ Patch500:	kernel-rt.patch
 
 Patch2000:	kernel-small_fixes.patch
 Patch2001:	kernel-pwc-uncompress.patch
+Patch2002:	gcc16.patch
 
 # for rescuecd
 # based on ftp://ftp.leg.uct.ac.za/pub/linux/rip/tmpfs_root-2.6.30.diff.gz
@@ -633,6 +634,7 @@ rm -f localversion-rt
 # Small fixes:
 %patch -P 2000 -p1
 %patch -P 2001 -p1
+%patch -P 2002 -p1
 
 chmod 755 tools/objtool/sync-check.sh
 
