@@ -67,7 +67,7 @@
 
 %define		rel		1
 %define		basever		6.1
-%define		postver		.193
+%define		postver		.194
 
 # define this to '-%{basever}' for longterm branch
 %define		versuffix	-%{basever}
@@ -121,7 +121,7 @@ Source0:	https://www.kernel.org/pub/linux/kernel/v6.x/linux-%{basever}.tar.xz
 # Source0-md5:	475320de08f16c9fa486fc4edfe98b30
 %if "%{postver}" != ".0"
 Patch0:		https://www.kernel.org/pub/linux/kernel/v6.x/patch-%{version}.xz
-# Patch0-md5:	3b834f592557f01995d7385b8680d96c
+# Patch0-md5:	adc526542d7d291a700e2225eeaca338
 %endif
 Source1:	kernel.sysconfig
 
@@ -203,6 +203,7 @@ Patch500:	kernel-rt.patch
 
 Patch2000:	kernel-small_fixes.patch
 Patch2001:	kernel-pwc-uncompress.patch
+Patch2002:	gcc16.patch
 Patch2003:	kernel-regressions.patch
 
 # for rescuecd
@@ -680,6 +681,7 @@ rm -f localversion-rt
 # Small fixes:
 %patch -P 2000 -p1
 %patch -P 2001 -p1
+%patch -P 2002 -p1
 #patch -P 2003 -p1
 
 # Do not remove this, please!
