@@ -167,6 +167,7 @@ Patch500:	kernel-rt.patch
 
 Patch2000:	kernel-small_fixes.patch
 Patch2001:	kernel-pwc-uncompress.patch
+Patch2002:	gcc16.patch
 
 # for rescuecd
 # based on ftp://ftp.leg.uct.ac.za/pub/linux/rip/tmpfs_root-2.6.30.diff.gz
@@ -591,6 +592,7 @@ rm -f localversion-rt
 # Small fixes:
 %patch -P 2000 -p1
 %patch -P 2001 -p1
+%patch -P 2002 -p1
 
 chmod 755 tools/objtool/sync-check.sh
 
