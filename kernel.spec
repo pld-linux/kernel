@@ -53,7 +53,7 @@
 
 %define		rel		1
 %define		basever		7.3
-%define		postver		.9
+%define		postver		.10
 
 # define this to '-%{basever}' for longterm branch
 %define		versuffix	%{nil}
@@ -107,7 +107,7 @@ Source0:	https://www.kernel.org/pub/linux/kernel/v7.x/linux-%{basever}.tar.xz
 # Source0-md5:	b38587333374ecce1141b9b5886c4fcf
 %if "%{postver}" != ".0"
 Patch0:		https://www.kernel.org/pub/linux/kernel/v7.x/patch-%{version}.xz
-# Patch0-md5:	bacf9c0a864022ba9f4fe9b8a1bddeda
+# Patch0-md5:	613d3aa33d676ddd31a6bc96fdfa801a
 %endif
 Source1:	kernel.sysconfig
 
