@@ -180,7 +180,7 @@ BuildRequires:	bc >= 1.06.95
 BuildRequires:	binutils >= 4:2.30
 BuildRequires:	bison >= 2.0
 # Rust arches: keep in sync with RUST in kernel-multiarch.config
-%ifarch %{x8664} aarch64
+%ifarch %{x8664} x32 aarch64
 BuildRequires:	clang-libs >= 17.0.1
 %endif
 %ifarch sparc sparc64
@@ -200,7 +200,7 @@ BuildRequires:	openssl-tools >= 1.0.0
 BuildRequires:	perl-base >= 5
 BuildRequires:	rpm-build >= 4.5-24
 BuildRequires:	rpmbuild(macros) >= 2.019
-%ifarch %{x8664} aarch64
+%ifarch %{x8664} x32 aarch64
 BuildRequires:	rust >= 1.85.0
 # scripts/rust_is_available.sh needs 0.72.1 with libclang >= 22
 BuildRequires:	rust-bindgen >= 0.72.1
