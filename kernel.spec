@@ -343,7 +343,10 @@ BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 	%define	DepMod /sbin/depmod
 %endif
 # bare compiler: Kbuild passes HOSTCC to rustc as -Clinker=; LFS flags come from HOST_LFS_CFLAGS
-%define MakeOpts %{CrossOpts} HOSTCC="%{__cc}"
+%define MakeOpts %{CrossOpts} HOSTCC="%{__cc}" %dnl\
+	HOSTCFLAGS="%{rpmcflags} %{rpmcppflags}" %dnl\
+	HOSTCXXFLAGS="%{rpmcxxflags} %{rpmcppflags}" %dnl\
+	HOSTLDFLAGS="%{rpmldflags}"
 
 %define __features \
 %{?with_fbcondecor:Fbsplash/fbcondecor - enabled }\
