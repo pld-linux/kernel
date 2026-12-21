@@ -1,8 +1,8 @@
 #!/bin/sh
 set -xe
 
-BRANCH=aufs7.3
-#BRANCH=aufs7.x-rcN
+BRANCH=aufs7.x-rcN
+#BRANCH=aufs7.3
 
 # aufs7
 [ -d aufs-standalone ] || git clone https://github.com/sfjro/aufs-standalone.git

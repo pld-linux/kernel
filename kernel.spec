@@ -52,8 +52,8 @@
 %endif
 
 %define		rel		1
-%define		basever		7.3
-%define		postver		.10
+%define		basever		7.4
+%define		postver		.0
 
 # define this to '-%{basever}' for longterm branch
 %define		versuffix	%{nil}
@@ -104,7 +104,7 @@ Epoch:		3
 License:	GPL v2
 Group:		Base/Kernel
 Source0:	https://www.kernel.org/pub/linux/kernel/v7.x/linux-%{basever}.tar.xz
-# Source0-md5:	b38587333374ecce1141b9b5886c4fcf
+# Source0-md5:	d23ce26807d9c6c6c75432b066428bea
 %if "%{postver}" != ".0"
 Patch0:		https://www.kernel.org/pub/linux/kernel/v7.x/patch-%{version}.xz
 # Patch0-md5:	613d3aa33d676ddd31a6bc96fdfa801a
@@ -133,7 +133,6 @@ Source44:	kernel-rt.config
 
 Source58:	kernel-inittmpfs.config
 
-Patch2:		android-enable-building-binder-as-module.patch
 # http://dev.gentoo.org/~spock/projects/fbcondecor/archive/fbcondecor-0.9.4-2.6.25-rc6.patch
 Patch3:		kernel-fbcondecor.patch
 Patch6:		linux-wistron-nx.patch
@@ -180,6 +179,10 @@ BuildRequires:	bash >= 4.2
 BuildRequires:	bc >= 1.06.95
 BuildRequires:	binutils >= 4:2.30
 BuildRequires:	bison >= 2.0
+# Rust arches: keep in sync with RUST in kernel-multiarch.config
+%ifarch %{x8664} aarch64
+BuildRequires:	clang-libs >= 17.0.1
+%endif
 %ifarch sparc sparc64
 BuildRequires:	elftoaout
 %endif
@@ -197,6 +200,12 @@ BuildRequires:	openssl-tools >= 1.0.0
 BuildRequires:	perl-base >= 5
 BuildRequires:	rpm-build >= 4.5-24
 BuildRequires:	rpmbuild(macros) >= 2.019
+%ifarch %{x8664} aarch64
+BuildRequires:	rust >= 1.85.0
+# scripts/rust_is_available.sh needs 0.72.1 with libclang >= 22
+BuildRequires:	rust-bindgen >= 0.72.1
+BuildRequires:	rust-src
+%endif
 BuildRequires:	tar >= 1:1.22
 %ifarch ppc
 BuildRequires:	uboot-mkimage
@@ -333,8 +342,8 @@ BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 	%endif
 	%define	DepMod /sbin/depmod
 %endif
-# use 64-bit offsets for fixdeps to work with 64-bit inodes
-%define MakeOpts %{CrossOpts} HOSTCC="%{__cc} -D_FILE_OFFSET_BITS=64"
+# bare compiler: Kbuild passes HOSTCC to rustc as -Clinker=; LFS flags come from HOST_LFS_CFLAGS
+%define MakeOpts %{CrossOpts} HOSTCC="%{__cc}"
 
 %define __features \
 %{?with_fbcondecor:Fbsplash/fbcondecor - enabled }\
@@ -537,8 +546,6 @@ cd linux-%{basever}
 %endif
 
 %if %{without vanilla}
-%patch -P2 -p1
-
 %if %{with fbcondecor}
 %patch -P3 -p1
 %endif
@@ -1400,6 +1407,7 @@ fi
 %exclude %{_kernelsrcdir}/tools/objtool/objtool
 %endif
 %{_kernelsrcdir}/usr
+%{_kernelsrcdir}/AGENTS.md
 %{_kernelsrcdir}/COPYING
 %{_kernelsrcdir}/CREDITS
 %{_kernelsrcdir}/LICENSES

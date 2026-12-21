@@ -1,13 +1,12 @@
-diff -urNp -x '*.orig' linux-5.11/drivers/net/usb/rndis_host.c linux-5.11/drivers/net/usb/rndis_host.c
---- linux-5.11/drivers/net/usb/rndis_host.c	2021-02-14 23:32:24.000000000 +0100
-+++ linux-5.11/drivers/net/usb/rndis_host.c	2021-02-24 13:28:06.347055900 +0100
-@@ -341,8 +341,7 @@ generic_rndis_bind(struct usbnet *dev, s
+--- a/drivers/net/usb/rndis_host.c
++++ b/drivers/net/usb/rndis_host.c
+@@ -343,8 +343,7 @@ generic_rndis_bind(struct usbnet *dev, s
  		goto fail_and_release;
  	}
  
 -	dev->rx_urb_size = dev->hard_mtu + (dev->maxpacket + 1);
 -	dev->rx_urb_size &= ~(dev->maxpacket - 1);
 +	dev->rx_urb_size = (dev->udev->speed == USB_SPEED_FULL) ? 16384 : 8192;
- 	u.init->max_transfer_size = cpu_to_le32(dev->rx_urb_size);
  
- 	net->netdev_ops = &rndis_netdev_ops;
+ 	/* some devices require a receive limit above 2048 for RX aggregation */
+ 	if (dev->driver_info->data & RNDIS_DRIVER_DATA_RX_AGGREGATION)
