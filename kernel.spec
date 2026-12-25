@@ -71,7 +71,7 @@
 %define		have_pcmcia	0
 %endif
 
-%define		rel		2
+%define		rel		3
 %define		basever		4.9
 %define		postver		.337
 
@@ -128,6 +128,8 @@ Patch0:		https://www.kernel.org/pub/linux/kernel/v4.x/patch-%{version}.xz
 # Patch0-md5:	a498e5999d039dd5370702937ada50c2
 %endif
 Source1:	kernel.sysconfig
+Source2:	kernel.modprobe
+Source5:	kernel.sysctl
 
 Source3:	kernel-autoconf.h
 Source4:	kernel-config.h
@@ -220,6 +222,50 @@ Patch2000:	kernel-small_fixes.patch
 Patch2001:	kernel-pwc-uncompress.patch
 Patch2003:	kernel-regressions.patch
 Patch2004:	kernel-libata-ahci-pm.patch
+Patch2005:	kernel-gcc-std.patch
+
+# security fixes missing from 4.9.337, limited to code that runs on a plain server
+# (TCP/IP, conntrack, unix and crypto sockets, perf, timers); each header names its source
+Patch3000:	kernel-CVE-2022-49561.patch
+Patch3001:	kernel-CVE-2023-1206.patch
+Patch3002:	kernel-CVE-2023-4622.patch
+Patch3003:	kernel-CVE-2023-5717.patch
+Patch3004:	kernel-CVE-2023-6931.patch
+Patch3005:	kernel-CVE-2023-6932.patch
+Patch3006:	kernel-CVE-2023-52340.patch
+Patch3007:	kernel-CVE-2023-52881.patch
+Patch3008:	kernel-CVE-2023-53705.patch
+Patch3009:	kernel-CVE-2024-26923.patch
+Patch3010:	kernel-CVE-2024-35969.patch
+Patch3011:	kernel-CVE-2024-36901.patch
+Patch3012:	kernel-CVE-2024-36902.patch
+Patch3013:	kernel-CVE-2024-36971.patch
+Patch3014:	kernel-CVE-2024-47685.patch
+Patch3015:	kernel-CVE-2024-50154.patch
+Patch3016:	kernel-CVE-2024-50256.patch
+Patch3017:	kernel-CVE-2025-38352.patch
+Patch3018:	kernel-CVE-2025-39964.patch
+Patch3019:	kernel-CVE-2025-68241.patch
+Patch3020:	kernel-CVE-2026-23060.patch
+Patch3021:	kernel-CVE-2026-23271.patch
+Patch3022:	kernel-CVE-2026-23398.patch
+Patch3023:	kernel-CVE-2026-43190.patch
+Patch3024:	kernel-CVE-2026-43198.patch
+Patch3025:	kernel-CVE-2026-43452.patch
+Patch3026:	kernel-CVE-2026-46300.patch
+Patch3027:	kernel-CVE-2026-52910.patch
+Patch3028:	kernel-CVE-2026-53006.patch
+Patch3029:	kernel-CVE-2026-53275.patch
+Patch3030:	kernel-CVE-2026-63922.patch
+Patch3031:	kernel-CVE-2026-72322.patch
+Patch3032:	kernel-CVE-2026-72323.patch
+Patch3033:	kernel-CVE-2026-74598.patch
+Patch3034:	kernel-CVE-2026-98300.patch
+Patch3035:	kernel-CVE-2026-98432.patch
+Patch3036:	kernel-CVE-2026-98532.patch
+Patch3037:	kernel-CVE-2026-99288.patch
+Patch3038:	kernel-CVE-2026-139281.patch
+Patch3039:	kernel-CVE-2026-143152.patch
 
 # git://git.kernel.org/pub/scm/linux/kernel/git/jj/linux-apparmor
 # branch v4.7-aa2.8-out-of-tree
@@ -643,84 +689,129 @@ ln -s %{SOURCE10} Makefile
 cd linux-%{basever}
 
 %if "%{postver}" != ".0"
-%patch0 -p1
+%patch -P0 -p1
 %endif
 
 %if %{without vanilla}
 
 %if %{with fbcondecor}
-%patch3 -p1
+%patch -P3 -p1
 %endif
-%patch6 -p1
+%patch -P6 -p1
 
 ## netfilter
 #
 
 # kernel-pom-ng-IPV4OPTSSTRIP.patch
-%patch10 -p1
+%patch -P10 -p1
 
 # kernel-owner-xid.patch
 %if %{with vserver}
-%patch37 -p1
+%patch -P37 -p1
 %endif
 
 # kernel-layer7.patch
-%patch40 -p1
+%patch -P40 -p1
 
 ##
 # end of netfilter
 
 %if %{with imq}
-%patch50 -p1
+%patch -P50 -p1
 %endif
 
-%patch55 -p1
-%patch56 -p1
+%patch -P55 -p1
+%patch -P56 -p1
 
 # kernel-rndis_host-wm5.patch
-%patch59 -p1
+%patch -P59 -p1
 
 # hostap enhancements from/for aircrack-ng
-%patch85 -p1
+%patch -P85 -p1
 
 # vserver
 %if %{with vserver}
-%patch100 -p1
-%patch101 -p1
+%patch -P100 -p1
+%patch -P101 -p1
 %endif
 
 %if %{with aufs}
 # aufs4
-%patch145 -p1
+%patch -P145 -p1
 %if %{with vserver}
-%patch146 -p1
+%patch -P146 -p1
 %endif
 %endif
 
 %if %{with rescuecd}
-%patch7000 -p1
+%patch -P7000 -p1
 %endif
 
 %if %{with rt}
-%patch500 -p1
+%patch -P500 -p1
 rm -f localversion-rt
 %endif
 
 # apparmor
-%patch5000 -p1
+%patch -P5000 -p1
 
-%patch250 -p1
+%patch -P250 -p1
 
 %endif # vanilla
 
 # Small fixes:
-%patch2000 -p1
-%patch2001 -p1
-#%patch2003 -p1
-%patch2004 -p1
+%patch -P2000 -p1
+%patch -P2001 -p1
+#%%patch -P2003 -p1
+%patch -P2004 -p1
+%patch -P2005 -p1
+
+# security fixes (made on top of the vserver patch)
+%if %{without vanilla}
+%patch -P3000 -p1
+%patch -P3001 -p1
+%patch -P3002 -p1
+%patch -P3003 -p1
+%patch -P3004 -p1
+%patch -P3005 -p1
+%patch -P3006 -p1
+%patch -P3007 -p1
+%patch -P3008 -p1
+%patch -P3009 -p1
+%patch -P3010 -p1
+%patch -P3011 -p1
+%patch -P3012 -p1
+%patch -P3013 -p1
+%patch -P3014 -p1
+%patch -P3015 -p1
+%patch -P3016 -p1
+%patch -P3017 -p1
+%patch -P3018 -p1
+%patch -P3019 -p1
+%patch -P3020 -p1
+%patch -P3021 -p1
+%patch -P3022 -p1
+%patch -P3023 -p1
+%patch -P3024 -p1
+%patch -P3025 -p1
+%patch -P3026 -p1
+%patch -P3027 -p1
+%patch -P3028 -p1
+%patch -P3029 -p1
+%patch -P3030 -p1
+%patch -P3031 -p1
+%patch -P3032 -p1
+%patch -P3033 -p1
+%patch -P3034 -p1
+%patch -P3035 -p1
+%patch -P3036 -p1
+%patch -P3037 -p1
+%patch -P3038 -p1
+%patch -P3039 -p1
+%endif
 
 # Do not remove this, please!
-#%%patch50000 -p1
+#%%patch -P50000 -p1
 
 # Fix EXTRAVERSION in main Makefile
 sed -i 's#EXTRAVERSION =.*#EXTRAVERSION = %{?alt_kernel:.%{alt_kernel}}#g' Makefile
@@ -1045,6 +1136,11 @@ install -d $RPM_BUILD_ROOT%{_sysconfdir}/{depmod.d,modprobe.d}/%{kernel_release}
 install -d $RPM_BUILD_ROOT/etc/sysconfig
 install %{SOURCE1} $RPM_BUILD_ROOT/etc/sysconfig/kernel
 
+cp -p %{SOURCE2} $RPM_BUILD_ROOT%{_sysconfdir}/modprobe.d/kernel-%{basever}-hardening.conf
+# 60- so that /etc/sysctl.conf (99-sysctl.conf) can override it
+install -d $RPM_BUILD_ROOT%{_sysconfdir}/sysctl.d
+cp -p %{SOURCE5} $RPM_BUILD_ROOT%{_sysconfdir}/sysctl.d/60-kernel-%{basever}-hardening.conf
+
 # /usr/src/linux
 install -d $RPM_BUILD_ROOT%{_kernelsrcdir}
 
@@ -1334,6 +1430,8 @@ fi
 
 %dir %{_sysconfdir}/depmod.d/%{kernel_release}
 %dir %{_sysconfdir}/modprobe.d/%{kernel_release}
+%config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/modprobe.d/kernel-%{basever}-hardening.conf
+%config(noreplace) %verify(not md5 mtime size) %{_sysconfdir}/sysctl.d/60-kernel-%{basever}-hardening.conf
 
 # provided by build
 /lib/modules/%{kernel_release}/modules.order
